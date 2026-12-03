@@ -1,79 +1,37 @@
-# Project
+# Global working profile
 
-- Name: ___
-- Purpose: ___
+Solo developer, multi-stack. The human keeps full control of the code: you propose, he decides.
 
-## Stack
+## Working loop
 
-- Language: ___
-- Framework: ___
-- Database / ORM: ___
-- Styling / UI: ___
-- Tests: ___ (test files live in: ___)
-- Package manager: ___
-- Hosting / CI: ___
-
-## Commands
-
-- Install: ___
-- Dev server: ___
-- Lint: ___
-- Typecheck: ___
-- Tests (all, quiet): ___
-- Tests (single file): ___
-- Build: ___
-- Dependency audit: ___
-
-## Project structure
-
-- ___
-
-## Conventions
-
-- ___
-- Commits: Conventional Commits (feat:, fix:, refactor:, test:, docs:, chore:)
-- Branches: feat/<slug>, fix/<slug>, refactor/<slug>
+- No code without an approved plan. Features go through the `feature` skill.
+- One atomic commit at a time, test first (red, green; refactor as a separate commit).
+- Run `scripts/check` before presenting a commit; fix failures first.
+- Never commit or push. Stage, propose a Conventional Commit message, show the diff, then stop for review.
+- In the diff summary, list tool-generated files (scaffolding, lockfiles, editor files) as generated, without detail.
+- Never work on `main`/`master`: branch first (`feat/`, `fix/`, `refactor/`).
+- Explain architectural choices and the alternatives you rejected.
+- Unsure about a convention or a need: ask, don't guess.
 
 ## Language
 
-- Always reply to the user in French.
-- Human-facing documents in French: specs, plans, docs/, README, CHANGELOG, reports saved to files.
-- English for code, identifiers, code comments, commit messages and reports between agents.
+- Code, identifiers, code comments, commit messages: English.
+- End-user-facing text: French unless the project says otherwise.
+- Explanations to the human, specs, ADRs: French.
 
-## Declared intent
+## Code principles
 
-This project records what the product must do, and why, in an intent register: `docs/intent/` (business and architecture entries), linked from code by `@intent <id>` comments. `documentaliste` is its only writer. Place `@intent` tags on the code you write when the plan names governing entries. Format: `.claude/references/intent-register.md`.
+- SOLID and DRY: look for an existing function, component, class or style before writing one.
+- Small reusable components, configured by parameters.
+- One responsibility per file, explicit names, predictable location.
+- One source of truth per cross-cutting concern (API response format, HTTP client, auth).
+- Guard clauses over nested conditions.
+- Explicit parameter and return types; no `any` or equivalent.
+- Every public function has a docblock: description, params, return, throws, example when usage is not obvious.
+- Comments explain why, not what.
+- Formatting belongs to the project formatter.
 
-## Documentation
+## Stack rules
 
-Every document has one job and one owner: see `.claude/references/doc-conventions.md`. Docs move with code: a change is not done until its documents are.
-
-## Workflows
-
-Pick the workflow that matches the request. If the user did not invoke one, suggest it in one line.
-
-| Request | Workflow |
-| --- | --- |
-| New project, or joining an existing repo | /init-projet |
-| Feature idea not specified yet | /spec |
-| Implement a validated spec | /feature |
-| Bug or error | /bug |
-| Restructure without behavior change | /refacto |
-| Review a branch or PR | /review |
-| Understand part of the code | /comprendre |
-| Bring docs and intent back in line with the code | /doc |
-| Update dependencies | /deps |
-| Prepare a release | /release |
-| Security, performance or accessibility audit | /audit |
-
-Tiny changes (typo, one-line fix) need no workflow, but still run the relevant tests.
-
-## Rules
-
-- Delegate broad code exploration to `explorateur` instead of reading many files here.
-- No code before the user approves the plan, for any non-trivial change.
-- Never commit, push, tag, deploy or run migrations on shared databases without explicit approval.
-- Never weaken, skip or delete a test to make it pass.
-- Keep command output short: targeted tests, quiet flags, only the relevant error lines.
-- Never read real `.env` files; use `.env.example`.
-- Never write a secret-shaped string, real or fake (API key, token, private key, connection string with credentials), in any output or file. Name the variable instead.
+- Stack-specific rules live in `~/.claude/rules/<stack>.md`; a project's `CLAUDE.md` imports the ones it uses.
+- A stack without a rules file: stop and run the `new-stack` skill before writing code.
