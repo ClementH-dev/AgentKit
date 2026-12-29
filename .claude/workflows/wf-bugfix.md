@@ -35,6 +35,9 @@ Reproduce and fix a confirmed defect with a minimal, regression-proof change whi
    - Run all relevant `test`, `lint`, `typecheck`, and `build` commands.
    - Report every required check explicitly (`PASSED` / `FAILED` / `SKIPPED` / `UNAVAILABLE`).
    - If `FAIL`, proceed to the **Failure loop** below.
+   - Never report `GREEN` if any required check is not `PASSED`.
+   - `SKIPPED` and `UNAVAILABLE` checks must be documented and explicitly accepted by the human before proceeding.
+   - Human acceptance does not change the original check status or make the verification `GREEN`.
 7. **Failure loop** (only if step 6 fails)
     - Invoke `debugger` (read-only) to reproduce and isolate the new failure.
     - Apply the minimal fix via `test-writer` (test issue) and/or `coder` (production code issue).
@@ -48,12 +51,12 @@ Reproduce and fix a confirmed defect with a minimal, regression-proof change whi
    - Run **only** if `reviewer` returns `RUN security-auditor` or the bug touches sensitive surfaces (auth, permissions, tokens, user inputs, SQL/DB, secrets, external calls).
    - If `ISSUES_FOUND`, route findings to `coder` for remediation.
    - Re-run relevant verification, `reviewer`, and `security-auditor` after fixes.
-   - Do not complete while unresolved security findings remain.
+   - Do not complete while unresolved `CRITICAL` or `HIGH` findings remain.
 
 ## Exit criteria
 - Root cause is documented and covered by a passing regression test.
-- All required checks are `PASSED`.
-- `SKIPPED` and `UNAVAILABLE` checks are documented and explicitly accepted by the human.
+- All required checks are `PASSED`, or remaining `SKIPPED` / `UNAVAILABLE` checks have been explicitly accepted by the human.
+- Any accepted exception remains documented and does not qualify the verification as `GREEN`.
 - `reviewer` verdict is `APPROVE`.
 - If triggered, `security-auditor` status is `PASS` with no unresolved findings.
 

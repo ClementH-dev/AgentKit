@@ -30,6 +30,9 @@ Deliver the minimal production code and passing tests for an approved specificat
    - Run all relevant `test`, `lint`, `typecheck`, and `build` commands.
    - Every required check must be explicitly reported (`PASSED` / `FAILED` / `SKIPPED` / `UNAVAILABLE`).
    - If `FAIL`, proceed to the **Failure loop** below (do not guess fixes blindly).
+   - Never report `GREEN` if any required check is not `PASSED`.
+   - `SKIPPED` and `UNAVAILABLE` checks must be documented and explicitly accepted by the human before proceeding.
+   - Human acceptance does not change the original check status or make the verification `GREEN`.
 6. **Failure loop** (only if step 5 fails)
    - Invoke `debugger` (read-only) to reproduce and isolate the root cause.
    - Apply the minimal fix plan via `test-writer` (if test setup/spec mismatch) and/or `coder` (if production code bug).
@@ -47,8 +50,8 @@ Deliver the minimal production code and passing tests for an approved specificat
    - Do not complete while unresolved `CRITICAL` or `HIGH` findings remain.
 
 ## Exit criteria
-- All required checks are `PASSED`.
-- `SKIPPED` and `UNAVAILABLE` checks are documented and explicitly accepted by the human before completion.
+- All required checks are `PASSED`, or remaining `SKIPPED` / `UNAVAILABLE` checks have been explicitly accepted by the human.
+- Any accepted exception remains documented and does not qualify the verification as `GREEN`.
 - `reviewer` verdict is `APPROVE`.
 - If triggered, `security-auditor` status is `PASS`, with no unresolved `CRITICAL` or `HIGH` findings.
 - Changes stay strictly within the approved spec scope.

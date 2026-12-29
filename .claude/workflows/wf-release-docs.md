@@ -25,6 +25,9 @@ Update only impacted documentation (`README.md`, `CHANGELOG.md`, `docs/`, public
 3. **Verify documentation & formatting** (`test-runner`, optional)
    - Run lightweight doc/markdown/link/build checks if configured in `CLAUDE.md` (e.g., markdown lint, docs build).
    - Record each check explicitly as `PASSED`, `FAILED`, `SKIPPED`, or `UNAVAILABLE`.
+   - Never report `GREEN` if any required check is not `PASSED`.
+   - `SKIPPED` and `UNAVAILABLE` checks must be documented and explicitly accepted by the human before proceeding.
+   - Human acceptance does not change the original check status or make the verification `GREEN`.
 4. **Human review checkpoint**
    - Summarize updated files, key doc changes, and any open contradictions or skipped checks.
    - Wait for human review before finalizing the release or PR.
@@ -36,7 +39,8 @@ Update only impacted documentation (`README.md`, `CHANGELOG.md`, `docs/`, public
 ## Exit criteria
 - All identified impacted documentation is updated and consistent with the actual codebase.
 - Inspection limitations and potentially missing documentation are explicitly reported.
-- Any configured doc checks are `PASSED` (`SKIPPED` and `UNAVAILABLE` documented and explicitly accepted by the human).
+- All required doc checks are `PASSED`, or remaining `SKIPPED` / `UNAVAILABLE` checks have been explicitly accepted by the human.
+- Any accepted exception remains documented and does not qualify the verification as `GREEN`.
 - Remaining contradictions or open items are explicitly reported to the human.
 
 ## Next workflow

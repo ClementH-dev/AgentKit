@@ -22,16 +22,19 @@ If **any** condition is false -> stop immediately and switch to `wf-bugfix` or `
 2. **Verify change** (`test-runner`)
    - Run the relevant lightweight checks (`lint`, `typecheck`, targeted tests, or `build` if applicable).
    - Report each check explicitly (`PASSED` / `FAILED` / `SKIPPED` / `UNAVAILABLE`).
-   - If any check is `FAILED`, stop and assess whether the failure is caused by the change.
-   - If a defect is confirmed, switch to `wf-bugfix`; otherwise report the failure to the human.
+   - If any check is `FAILED`, stop and report the failure to the human for assessment.
+   - If a defect is confirmed, switch to `wf-bugfix`.
+   - Never report `GREEN` if any required check is not `PASSED`.
+   - `SKIPPED` and `UNAVAILABLE` checks must be documented and explicitly accepted by the human before proceeding.
+   - Human acceptance does not change the original check status or make the verification `GREEN`.
 3. **Quick diff check** (`reviewer`, optional)
    - Skip for pure typo/comment/formatting edits where the human reviews the diff directly.
    - Run `reviewer` if the edit touches executable code or configuration affecting application behavior.
 
 ## Exit criteria
 - Change stays strictly within the trivial scope (no side effects).
-- Relevant checks are `PASSED`.
-- `SKIPPED` and `UNAVAILABLE` checks are documented and explicitly accepted by the human.
+- All required checks are `PASSED`, or remaining `SKIPPED` / `UNAVAILABLE` checks have been explicitly accepted by the human.
+- Any accepted exception remains documented and does not qualify the verification as `GREEN`.
 - If triggered, `reviewer` verdict is `APPROVE`.
 
 ## Next workflow

@@ -20,6 +20,9 @@ Establish a verified, minimal repository baseline (`CLAUDE.md`, `specs/`, verifi
 2. **Baseline verification** (`test-runner`)
    - Run verified `test`, `lint`, `typecheck`, and `build` commands.
    - Record each check explicitly as `PASSED`, `FAILED`, `SKIPPED`, or `UNAVAILABLE`.
+   - Never report `GREEN` if any required check is not `PASSED`.
+   - `SKIPPED` and `UNAVAILABLE` checks must be documented and explicitly accepted by the human before proceeding.
+   - Human acceptance does not change the original check status or make the verification `GREEN`.
 3. **Human checkpoint**
    - Present the generated/updated `CLAUDE.md`, verified commands, and any missing tooling or open actions.
    - Wait for human confirmation before installing dependencies or starting feature workflows.
@@ -28,7 +31,9 @@ Establish a verified, minimal repository baseline (`CLAUDE.md`, `specs/`, verifi
 - `CLAUDE.md` is accurate, concise, and verified against the actual repo.
 - `specs/` exists.
 - All baseline checks are explicitly reported.
-- Any failed or skipped check is documented as an open action requiring human review.
+- All required checks are `PASSED`, or remaining `SKIPPED` / `UNAVAILABLE` checks have been explicitly accepted by the human.
+- Any accepted exception remains documented and does not qualify the verification as `GREEN`.
+- Failed checks and unresolved issues are explicitly reported for human review.
 
 ## Next workflow
 - If architecture decisions are missing -> `wf-brainstorm-spec`.
