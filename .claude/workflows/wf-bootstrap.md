@@ -9,7 +9,8 @@ Establish a verified, minimal repository baseline (`CLAUDE.md`, `specs/`, verifi
 
 ## Inputs required
 - Project mode: `GREENFIELD` (new project) or `BROWNFIELD` (existing repository).
-- For `GREENFIELD`: project goal and approved stack/constraints (if not decided yet, stop and run `wf-brainstorm-spec` first).
+- For `GREENFIELD`: approved project goal, stack, and architecture. If not yet decided, run `wf-brainstorm-spec` first.
+- For `BROWNFIELD`: existing repository to inspect.
 
 ## Execution sequence
 1. **Load & execute `project-bootstrap` skill**

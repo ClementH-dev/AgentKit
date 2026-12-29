@@ -6,7 +6,8 @@ You are running the **project-bootstrap** skill. Your goal is to prepare a clean
 
 ## Prerequisites
 - Confirm whether this is a **new project** (greenfield) or an **existing repository** (brownfield).
-- If the stack or architecture is not yet approved for a new project, run `wf-brainstorm-spec` (`architect` -> `devil-advocate` -> human approval) first.
+- For `GREENFIELD`, require an approved project goal, stack, and architecture before preparing the repository. If not yet approved, stop and run `wf-brainstorm-spec` first.
+- For `BROWNFIELD`, inspect the existing repository without requiring prior architecture approval.
 
 ## Steps
 1. **Inspect existing state (read-only):**
