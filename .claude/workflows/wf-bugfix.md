@@ -46,7 +46,8 @@ Reproduce and fix a confirmed defect with a minimal, regression-proof change whi
 8. **Code review** (`reviewer`)
    - Inspect full `git diff` (staged and unstaged) for root-cause alignment, regression coverage, scope discipline, and test integrity.
    - If `CHANGES_REQUESTED`, route findings to `coder` or `test-writer`; if a finding requires a scope/behavior change, stop for human approval.
-   - Re-run steps 6–8 after corrections.
+   - Re-run verification and review after corrections.
+   - Count each correction cycle toward the maximum of 3; if the limit is reached, stop and escalate to the human.
 9. **Security audit (conditional)** (`security-auditor`)
    - Run **only** if `reviewer` returns `RUN security-auditor` or the bug touches sensitive surfaces (auth, permissions, tokens, user inputs, SQL/DB, secrets, external calls).
    - If `ISSUES_FOUND`, route findings to `coder` for remediation.

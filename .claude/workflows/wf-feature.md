@@ -42,7 +42,8 @@ Deliver the minimal production code and passing tests for an approved specificat
    - Inspect full `git diff` (staged and unstaged) for spec adherence, `AC-xxx` traceability, scope discipline, and test integrity.
    - If `CHANGES_REQUESTED`, route findings to the appropriate agent (`coder` or `test-writer`).
    - If a finding requires a spec or scope change, stop for human approval.
-   - Re-run steps 5-7 after corrections.
+   - Re-run verification and review after corrections.
+   - Count each correction cycle toward the maximum of 3; if the limit is reached, stop and escalate to the human.
 8. **Security audit (conditional)** (`security-auditor`)
    - Run **only** if `reviewer` returns `RUN security-auditor` or the diff touches sensitive surfaces (auth, permissions, tokens, user inputs, SQL/DB, secrets, external calls).
    - If `ISSUES_FOUND`, route findings to `coder` for remediation.
