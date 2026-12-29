@@ -26,10 +26,11 @@ You are running the **project-bootstrap** skill. Your goal is to prepare a clean
    - **Workflow pointer:** brief reminder of TDD rule (`test-writer` before `coder`).
    - Keep `CLAUDE.md` short and scannable to minimize context tokens on every turn.
    - Preserve existing valid project-specific instructions; update only outdated or missing information.
-4. **Verify baseline:**
-   - Run verified test/lint/typecheck/build commands via `test-runner` (or report `UNAVAILABLE` when unavailable).
-   - Flag any missing setup (e.g., no test runner configured) as an explicit open action.
-   - Report the baseline result, distinguishing passed, failed, and unavailable checks.
+4. **Prepare baseline verification:**
+   - Identify the verified test/lint/typecheck/build commands available in the repository.
+   - Mark missing commands as `UNAVAILABLE`.
+   - Report any missing setup (e.g., no test runner configured) as an explicit open action.
+   - Do not execute verification commands; `wf-bootstrap` delegates this to `test-runner`.
 
 ## DON'T
 - Never install dependencies or scaffold frameworks without explicit user approval.
