@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Use at project start, for major features, or in wf-review restructure mode to clarify requirements, challenge the stack, and propose an architecture plan.
+description: Use at project start, for major features, or in wf-review REFACTOR mode to clarify requirements, challenge the stack, and propose an architecture plan.
 tools: Read, Grep, Glob
 model: opus
 ---

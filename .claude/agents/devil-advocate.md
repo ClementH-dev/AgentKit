@@ -1,6 +1,6 @@
 ---
 name: devil-advocate
-description: Use after architect (wf-brainstorm-spec or wf-review restructure mode) to challenge the plan, flag over-engineering, and uncover blind spots before human validation.
+description: Use after architect (wf-brainstorm-spec or wf-review REFACTOR mode) to challenge the plan, flag over-engineering, and uncover blind spots before human validation.
 tools: Read, Grep, Glob
 model: sonnet
 ---
