@@ -52,6 +52,7 @@ Reproduce and fix a confirmed defect with a minimal, regression-proof change whi
    - Run **only** if `reviewer` returns `RUN security-auditor` or the bug touches sensitive surfaces (auth, permissions, tokens, user inputs, SQL/DB, secrets, external calls).
    - If `ISSUES_FOUND`, route findings to `coder` for remediation.
    - Re-run relevant verification, `reviewer`, and `security-auditor` after fixes.
+   - Count each remediation cycle toward the maximum of 3; if the limit is reached, stop and escalate to the human.
    - Do not complete while unresolved `CRITICAL` or `HIGH` findings remain.
 
 ## Exit criteria
@@ -59,7 +60,7 @@ Reproduce and fix a confirmed defect with a minimal, regression-proof change whi
 - All required checks are `PASSED`, or remaining `SKIPPED` / `UNAVAILABLE` checks have been explicitly accepted by the human.
 - Any accepted exception remains documented and does not qualify the verification as `GREEN`.
 - `reviewer` verdict is `APPROVE`.
-- If triggered, `security-auditor` status is `PASS` with no unresolved findings.
+- If triggered, `security-auditor` status is `PASS`, with no unresolved `CRITICAL` or `HIGH` findings.
 
 ## Next workflow
 - If the fix changes public APIs or release notes -> `wf-release-docs`.

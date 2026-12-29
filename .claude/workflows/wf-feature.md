@@ -48,6 +48,7 @@ Deliver the minimal production code and passing tests for an approved specificat
    - Run **only** if `reviewer` returns `RUN security-auditor` or the diff touches sensitive surfaces (auth, permissions, tokens, user inputs, SQL/DB, secrets, external calls).
    - If `ISSUES_FOUND`, route findings to `coder` for remediation.
    - Re-run relevant verification, `reviewer`, and `security-auditor` after fixes.
+   - Count each remediation cycle toward the maximum of 3; if the limit is reached, stop and escalate to the human.
    - Do not complete while unresolved `CRITICAL` or `HIGH` findings remain.
 
 ## Exit criteria
