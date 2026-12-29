@@ -54,6 +54,6 @@ Inspect existing code, a branch/PR diff, or a module structure in **read-only mo
 
 ## Next workflow
 - To apply approved audit fixes -> `wf-bugfix` or `wf-quickfix`.
-- To turn an approved refactoring plan into tasks -> `wf-brainstorm-spec` (then `wf-feature`).
+- To turn an approved refactoring plan into tasks -> `wf-brainstorm-spec`, reusing the approved plan, resolved objections, and acknowledged risks as input.
 
 Always respond in French.

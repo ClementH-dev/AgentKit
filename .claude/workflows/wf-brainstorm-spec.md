@@ -10,11 +10,13 @@ Produce a challenged, human-approved architecture plan and a testable specificat
 ## Inputs required
 - Feature goal, problem statement, or technical objective.
 - Known constraints (stack, deadlines, non-goals, existing repo limits).
+- If provided, an approved architecture or refactoring plan from `wf-review`, including resolved objections and acknowledged risks.
 
 ## Execution sequence
 1. **Architecture design** (`architect`)
    - Propose the minimal viable architecture, key trade-offs, and target files/components.
    - Do not write specs or code yet.
+   - Reuse the approved plan as the starting point; revisit only decisions that are unclear, outdated, or affected by new constraints.
 2. **Challenge & simplification** (`devil-advocate`)
    - Review the proposal read-only to expose blind spots, over-engineering, and concrete risks.
    - Return unresolved `BLOCKER` or `MAJOR` objections to `architect` for revision.
