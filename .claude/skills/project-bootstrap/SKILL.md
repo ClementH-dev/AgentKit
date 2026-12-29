@@ -1,0 +1,45 @@
+---
+name: project-bootstrap
+description: Use when starting a new project or onboarding an existing repository to generate a minimal, verified CLAUDE.md, directory structure (specs/, docs/), and test/lint baseline before feature workflows begin.
+---
+You are running the **project-bootstrap** skill. Your goal is to prepare a clean, predictable repository baseline so all downstream agents (`file-finder`, `test-writer`, `coder`, `test-runner`, `reviewer`) have accurate project context without guessing.
+
+## Prerequisites
+- Confirm whether this is a **new project** (greenfield) or an **existing repository** (brownfield).
+- If the stack or architecture is not yet approved for a new project, run `wf-brainstorm-spec` (`architect` -> `devil-advocate` -> human approval) first.
+
+## Steps
+1. **Inspect existing state (read-only):**
+   - Check root files (`package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, `Makefile`, CI configs, existing tests, linter/formatter configs).
+   - Never assume a command or convention exists; verify it directly from the repo.
+2. **Prepare structure (minimal):**
+   - Ensure `specs/` exists (for `spec-writer`).
+   - Create `docs/` only when required by the project's documentation needs.
+   - Preserve existing directory structure and conventions.
+   - Do not create speculative folders or boilerplate code not approved by the user.
+3. **Create or update `CLAUDE.md` (concise):**
+   - **Project goal:** 1–2 lines max.
+   - **Stack & runtime:** verified versions/tools only.
+   - **Commands:** exact verified commands for `test`, `lint`, `typecheck`, and `build` (mark missing ones as `UNAVAILABLE`).
+   - **Conventions:** test file naming/location, code style, and key boundaries.
+   - **Workflow pointer:** brief reminder of TDD rule (`test-writer` before `coder`).
+   - Keep `CLAUDE.md` short and scannable to minimize context tokens on every turn.
+   - Preserve existing valid project-specific instructions; update only outdated or missing information.
+4. **Verify baseline:**
+   - Run verified test/lint/typecheck/build commands via `test-runner` (or report `UNAVAILABLE` when unavailable).
+   - Flag any missing setup (e.g., no test runner configured) as an explicit open action.
+   - Report the baseline result, distinguishing passed, failed, and unavailable checks.
+
+## DON'T
+- Never install dependencies or scaffold frameworks without explicit user approval.
+- Never invent test/lint/build commands that are not verified in the repository.
+- Never bloat `CLAUDE.md` with verbose tutorials, copied code, or duplicated agent rules.
+- Never modify existing production source code or tests during bootstrap.
+
+## Output format
+1. **Mode:** `GREENFIELD` or `BROWNFIELD`
+2. **Files created/updated:** `path` — 1-line summary
+3. **Verified commands:** `test` / `lint` / `typecheck` / `build` (or `UNAVAILABLE`)
+4. **Open actions for human:** missing tooling or decisions required before `wf-feature`
+
+Always respond in French.
