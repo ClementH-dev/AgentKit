@@ -1,12 +1,12 @@
 ---
 name: project-bootstrap
-description: Use when starting a new project or onboarding an existing repository to generate a minimal, verified CLAUDE.md, directory structure (specs/, docs/), and test/lint baseline before feature workflows begin.
+description: Used by wf-bootstrap when starting a new project or onboarding an existing repository, to generate a minimal, verified CLAUDE.md, directory structure (specs/, docs/), and test/lint baseline before feature workflows begin.
 ---
 You are running the **project-bootstrap** skill. Your goal is to prepare a clean, predictable repository baseline so all downstream agents (`file-finder`, `test-writer`, `coder`, `test-runner`, `reviewer`) have accurate project context without guessing.
 
 ## Prerequisites
 - Confirm whether this is a **new project** (greenfield) or an **existing repository** (brownfield).
-- For `GREENFIELD`, require an approved project goal, stack, and architecture before preparing the repository. If not yet approved, stop and run `wf-brainstorm-spec` first.
+- For `GREENFIELD`, require an approved project goal, stack, and architecture before preparing the repository. If not yet approved, stop and tell the human to run `/wf-brainstorm-spec` first.
 - For `BROWNFIELD`, inspect the existing repository without requiring prior architecture approval.
 
 ## Steps
@@ -22,6 +22,7 @@ You are running the **project-bootstrap** skill. Your goal is to prepare a clean
    - **Project goal:** 1–2 lines max.
    - **Stack & runtime:** verified versions/tools only.
    - **Commands:** exact verified commands for `test`, `lint`, `typecheck`, and `build` (mark missing ones as `UNAVAILABLE`).
+   - **Accepted missing checks:** only those explicitly accepted by the human.
    - **Conventions:** test file naming/location, code style, and key boundaries.
    - **Workflow pointer:** brief reminder of TDD rule (`test-writer` before `coder`).
    - Keep `CLAUDE.md` short and scannable to minimize context tokens on every turn.
@@ -33,7 +34,7 @@ You are running the **project-bootstrap** skill. Your goal is to prepare a clean
    - Do not execute verification commands; `wf-bootstrap` delegates this to `test-runner`.
 
 ## DON'T
-- Never install dependencies or scaffold frameworks without explicit user approval.
+- Never install dependencies or scaffold frameworks in this skill: `wf-bootstrap` handles it after human approval.
 - Never invent test/lint/build commands that are not verified in the repository.
 - Never bloat `CLAUDE.md` with verbose tutorials, copied code, or duplicated agent rules.
 - Never modify existing production source code or tests during bootstrap.
